@@ -1,8 +1,15 @@
 import { Builder, By, until } from "selenium-webdriver";
+import * as firefox from "selenium-webdriver/firefox.js";
 import fs from "fs";
 
 async function crawlSite(url, outputFile) {
-  let driver = await new Builder().forBrowser("firefox").build();
+  const options = new firefox.Options();
+  options.addArguments("--headless");
+
+  let driver = await new Builder()
+    .forBrowser("firefox")
+    .setFirefoxOptions(options)
+    .build();
   try {
     console.log(`🔍 Crawling: ${url}`);
 

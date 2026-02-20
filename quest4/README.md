@@ -44,7 +44,7 @@ The script uses firefox browser to scrape the website.
   ```bash
   crontab -e
 
-  */5 * * * * cd /home/philip/Desktop/nodeapps/rpa-quest/quest4 && node index.js https://weworkremotely.com output.json
+  */5 * * * * node /home/philip/Desktop/nodeapps/rpa-quest/quest4/index.js https://weworkremotely.com /home/philip/Desktop/nodeapps/rpa-quest/quest4/output.json >> /home/philip/Desktop/nodeapps/rpa-quest/quest4/cron.log 2>&1
   ```
 
 > The output file will be generated in the project folder
